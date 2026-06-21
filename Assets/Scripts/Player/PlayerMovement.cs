@@ -12,14 +12,20 @@ public class PlayerMovement : MonoBehaviour
     [SerializeField] private Transform groundCheck;
     [SerializeField] private LayerMask groundLayer;
     [SerializeField] private float groundCheckRadius = 0.2f;
-    [SerializeField] private float jumpBufferTime = 0.1f;
     [SerializeField] private float jumpReduction = 0.7f;
+    [SerializeField] private float jumpBufferTime = 0.1f;
+    [SerializeField] private float coyoteTime = 0.1f;
 
+
+    private float coyoteTimeCounter;
     private Rigidbody2D rb;
     private float moveX;
     private float jumpBufferCounter;
-    private bool jumpReleased;
+    private bool isJumpHeld;
+    private bool jumpCutApplied;
     private bool isGrounded;
+    private bool hasJumped;
+    private bool wasGrounded;
 
     private void Awake()
     {
@@ -37,10 +43,7 @@ public class PlayerMovement : MonoBehaviour
 
         jumpBufferCounter = Mathf.Max(jumpBufferCounter - Time.deltaTime, 0f);
 
-        if (Input.GetButtonUp("Jump"))
-        {
-            jumpReleased = true;
-        }
+        isJumpHeld = Input.GetButton("Jump");
     }
 
     private void FixedUpdate()
@@ -51,20 +54,38 @@ public class PlayerMovement : MonoBehaviour
             groundLayer
         );
 
+        if (isGrounded && !hasJumped)
+        {
+            coyoteTimeCounter = coyoteTime;
+        }
+        else
+        {
+            coyoteTimeCounter = Mathf.Max(coyoteTimeCounter - Time.fixedDeltaTime, 0f);
+        }
+
         rb.linearVelocity = new Vector2(moveX * speed, rb.linearVelocity.y);
 
-        if (jumpBufferCounter > 0 && isGrounded)
+        if (jumpBufferCounter > 0f && coyoteTimeCounter > 0f)
         {
             rb.linearVelocity = new Vector2(rb.linearVelocity.x, jumpVelocity);
             jumpBufferCounter = 0f;
+            coyoteTimeCounter = 0f;
+            jumpCutApplied = false;
+            hasJumped = true;
         }
 
-        if (jumpReleased && rb.linearVelocity.y > 0f)
+        if (!isJumpHeld && !jumpCutApplied && rb.linearVelocity.y > 0f)
         {
             rb.linearVelocity = new Vector2(rb.linearVelocity.x, rb.linearVelocity.y * jumpReduction);
+            jumpCutApplied = true;
         }
 
-        jumpReleased = false;
+        if (!wasGrounded && isGrounded)
+        {
+            hasJumped = false;
+        }
+
+        wasGrounded = isGrounded;
     }
 
     private void OnDrawGizmosSelected()
