@@ -1,7 +1,6 @@
 using UnityEngine;
 
 [RequireComponent(typeof(Rigidbody2D))]
-
 public class PlayerMovement : MonoBehaviour
 {
     [Header("Movement")]
@@ -54,6 +53,11 @@ public class PlayerMovement : MonoBehaviour
             groundLayer
         );
 
+        if (!wasGrounded && isGrounded)
+        {
+            hasJumped = false;
+        }
+
         if (isGrounded && !hasJumped)
         {
             coyoteTimeCounter = coyoteTime;
@@ -78,11 +82,6 @@ public class PlayerMovement : MonoBehaviour
         {
             rb.linearVelocity = new Vector2(rb.linearVelocity.x, rb.linearVelocity.y * jumpReduction);
             jumpCutApplied = true;
-        }
-
-        if (!wasGrounded && isGrounded)
-        {
-            hasJumped = false;
         }
 
         wasGrounded = isGrounded;

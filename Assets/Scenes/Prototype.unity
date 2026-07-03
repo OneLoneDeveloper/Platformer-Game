@@ -388,7 +388,7 @@ Transform:
   m_GameObject: {fileID: 557337669}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0.04, y: -4, z: 0}
+  m_LocalPosition: {x: -8.969357, y: -3.585575, z: 0}
   m_LocalScale: {x: 18, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -641,7 +641,7 @@ Transform:
   m_GameObject: {fileID: 641908624}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: -0.84404, y: -2.0751, z: 0}
+  m_LocalPosition: {x: -7.7492194, y: -0.81592655, z: 0}
   m_LocalScale: {x: 1, y: 2.7566, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -690,9 +690,9 @@ Rigidbody2D:
   m_ExcludeLayers:
     serializedVersion: 2
     m_Bits: 0
-  m_Interpolate: 0
-  m_SleepingMode: 1
-  m_CollisionDetection: 0
+  m_Interpolate: 1
+  m_SleepingMode: 0
+  m_CollisionDetection: 1
   m_Constraints: 4
 --- !u!61 &1998777184
 BoxCollider2D:
@@ -704,7 +704,7 @@ BoxCollider2D:
   m_Enabled: 1
   serializedVersion: 3
   m_Density: 1
-  m_Material: {fileID: 0}
+  m_Material: {fileID: 6200000, guid: 76503a2ec08e75a40a3726495145cf29, type: 2}
   m_IncludeLayers:
     serializedVersion: 2
     m_Bits: 0
@@ -828,14 +828,15 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PlayerMovement
   speed: 8
-  jumpVelocity: 12
+  jumpVelocity: 14
   groundCheck: {fileID: 602489232}
   groundLayer:
     serializedVersion: 2
     m_Bits: 8
   groundCheckRadius: 0.2
+  jumpReduction: 0.7
   jumpBufferTime: 0.1
-  jumpReduction: 0.8
+  coyoteTime: 0.1
 --- !u!1660057539 &9223372036854775807
 SceneRoots:
   m_ObjectHideFlags: 0
