@@ -15,6 +15,10 @@ public class PlayerMovement : MonoBehaviour
     [SerializeField] private float jumpBufferTime = 0.1f;
     [SerializeField] private float coyoteTime = 0.1f;
 
+    [Header("Fall Tuning")]
+    [SerializeField] private float fallMultiplier = 2.5f;
+    [SerializeField] private float maxFallSpeed = 18f;
+
 
     private float coyoteTimeCounter;
     private Rigidbody2D rb;
@@ -82,6 +86,16 @@ public class PlayerMovement : MonoBehaviour
         {
             rb.linearVelocity = new Vector2(rb.linearVelocity.x, rb.linearVelocity.y * jumpReduction);
             jumpCutApplied = true;
+        }
+
+        if (rb.linearVelocity.y < 0f)
+        {
+            rb.linearVelocity += Vector2.up * Physics2D.gravity.y * (fallMultiplier - 1f) * Time.fixedDeltaTime;
+        }
+
+        if (rb.linearVelocity.y < -maxFallSpeed)
+        {
+            rb.linearVelocity = new Vector2(rb.linearVelocity.x, -maxFallSpeed);
         }
 
         wasGrounded = isGrounded;
